@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-BR" class="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joel Cisterna — Projetos</title>
+<meta name="description" content="Joel Cisterna: gerente de projetos de transformação digital e IA. Projetos na Embraer, Grupo Boticário, Votorantim e um SaaS próprio com IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F0F2F1;
+    --ink:#1A1E23;
+    --muted:#59626C;
+    --rule:#C9CFD3;
+    --before:#A9B1B8;
+    --cobalt:#2A44C4;
+    --amber:#C2860A;
+    --measure:68ch;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:1.0625rem;line-height:1.55}
+  html.pt [data-l="en"], html.en [data-l="pt"]{display:none !important}
+  a{color:var(--cobalt);text-underline-offset:.18em}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  /* top bar */
+  .bar-top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+  .bar-top{align-items:flex-start}
+  .index{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px 36px;flex:1}
+  .index h2{font-variation-settings:"wdth" 75;font-weight:700;font-size:1rem;margin:0 0 6px}
+  .index ul{list-style:none;margin:0;padding:0}
+  .index li{margin:0 0 3px;font-size:.9rem;line-height:1.3}
+  .index a{color:var(--muted);text-decoration:none}
+  .index a:hover{color:var(--cobalt);text-decoration:underline}
+  .top-actions{display:flex;align-items:center;gap:16px;font-size:.95rem;white-space:nowrap}
+  .proj{scroll-margin-top:16px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  @media (max-width:760px){.bar-top{flex-direction:column-reverse}.index{grid-template-columns:1fr}.top-actions{align-self:flex-end}}
+  .lang{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:.9rem;padding:5px 12px;border-radius:999px;cursor:pointer}
+  .lang:hover{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  .hero{padding:clamp(28px,6vh,64px) 0 8px}
+  .name{font-variation-settings:"wdth" 66;font-weight:800;font-size:clamp(2.8rem,9vw,6.25rem);line-height:.9;letter-spacing:-.01em;margin:0}
+  .role{font-variation-settings:"wdth" 100;font-weight:400;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.38;max-width:44ch;margin:28px 0 0}
+
+  /* career line */
+  .line{margin:40px 0 0}
+  .line-title{font-variation-settings:"wdth" 75;font-weight:700;font-size:1.15rem;margin:0 0 14px}
+  .line ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:4.2fr 1.35fr 3.95fr 3.85fr 1.2fr;gap:4px}
+  .line li{position:relative;padding-top:22px}
+  .line li::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:var(--ink);transform-origin:left;animation:draw .5s ease-out both}
+  .line li:nth-child(2)::before{background:var(--before);animation-delay:.12s}
+  .line li:nth-child(3)::before{animation-delay:.24s}
+  .line li:nth-child(4)::before{animation-delay:.36s}
+  .line li:nth-child(5)::before{background:var(--cobalt);animation-delay:.48s}
+  .line b{display:block;font-variation-settings:"wdth" 75;font-weight:700;font-size:1.05rem;line-height:1.15}
+  .line li span{display:block;color:var(--muted);font-size:.85rem;line-height:1.3;margin-top:3px}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* sections */
+  section.group{padding:36px 0 0;border-top:1.5px solid var(--ink);margin-top:40px}
+  .group > header{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:baseline;margin-bottom:8px}
+  .group h2{font-variation-settings:"wdth" 70;font-weight:800;font-size:clamp(2rem,4.6vw,3rem);line-height:1;margin:0}
+  .group > header p{margin:0;color:var(--muted);max-width:var(--measure)}
+
+  .proj{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:20px 0;border-top:1px solid var(--rule)}
+  .proj:first-of-type{border-top:0}
+  .proj h3{font-variation-settings:"wdth" 85;font-weight:700;font-size:1.45rem;line-height:1.2;margin:0 0 4px;max-width:40ch}
+  .tag{display:inline-block;font-size:.8rem;line-height:1;padding:4px 9px;border:1.5px solid var(--before);color:var(--muted);border-radius:999px;margin:2px 0 8px}
+  .tag.build{border-color:var(--cobalt);color:var(--cobalt);font-weight:600}
+  .proj .where{color:var(--muted);font-size:.92rem;margin:0 0 8px}
+  .proj p, .proj ul{max-width:var(--measure);margin:0 0 8px}
+  .proj ul{padding-left:1.1em}
+  .proj li{margin-bottom:3px}
+  .stack{color:var(--muted);font-size:.9rem}
+
+  /* before/after measurement */
+  .m{align-self:start;font-size:.9rem}
+  .m .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-bottom:8px}
+  .m .track{height:16px;background:transparent;border-left:1.5px solid var(--ink)}
+  .m .fill{height:100%;width:calc(var(--v) * 100%);background:var(--before)}
+  .m .after .fill{background:var(--cobalt)}
+  .m .val{font-variation-settings:"wdth" 75;font-weight:700;font-size:1.05rem;min-width:4.2em;text-align:right}
+  .m .after .val{color:var(--cobalt)}
+  .m .cap{color:var(--muted);line-height:1.35;margin-top:8px}
+  .m .gain{font-variation-settings:"wdth" 75;font-weight:700;color:var(--cobalt);font-size:1rem;margin:0 0 10px}
+  .m .big{font-variation-settings:"wdth" 66;font-weight:800;font-size:3.4rem;line-height:.9;color:var(--cobalt)}
+
+  /* clinic journey */
+  .journey{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:none}
+  .journey li{border-top:6px solid var(--cobalt);padding:10px 6px 0 0;font-size:.86rem;line-height:1.3;margin:0}
+  .journey li.human{border-top-color:var(--amber)}
+  .journey li small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+  .journey li.human small{color:var(--amber);font-weight:600}
+  .legend{display:flex;gap:18px;font-size:.85rem;color:var(--muted);margin:0 0 18px}
+  .legend i{display:inline-block;width:18px;height:6px;vertical-align:middle;margin-right:6px;background:var(--cobalt)}
+  .legend i.h{background:var(--amber)}
+
+  footer{border-top:1.5px solid var(--ink);margin-top:40px;padding:32px 0 48px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+  footer h2{font-variation-settings:"wdth" 70;font-weight:800;font-size:2rem;margin:0;line-height:1}
+  footer ul{list-style:none;margin:0;padding:0;font-size:1.1rem}
+  footer li{margin-bottom:8px}
+  footer .note{color:var(--muted);font-size:.88rem;margin-top:24px}
+
+  @media (max-width:760px){
+    .group > header, .proj, footer{grid-template-columns:1fr;gap:18px}
+    .line ol{grid-template-columns:1fr;gap:14px}
+    .line li{padding:0 0 0 22px}
+    .line li::before{top:2px;bottom:2px;right:auto;width:8px;height:auto;transform-origin:top}
+    .journey{grid-template-columns:1fr 1fr}
+    .m{max-width:340px}
+  }
+  @media (prefers-reduced-motion:reduce){ .line li::before{animation:none} }
+  @media print{ .lang{display:none} section.group{break-inside:avoid-page} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar-top">
+    <nav class="index" aria-label="Projetos">
+      <div>
+        <h2><span data-l="pt">IA aplicada</span><span data-l="en">Applied AI</span></h2>
+        <ul><li><a href="#p-clinicas"><span data-l="pt">SaaS – clínicas de estética</span><span data-l="en">SaaS – aesthetic clinics</span></a></li>
+          <li><a href="#p-keyuser"><span data-l="pt">Agente “Key User Digital”</span><span data-l="en">“Digital Key User” agent</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span data-l="pt">Gestão e desenvolvimento</span><span data-l="en">Managed &amp; built</span></h2>
+        <ul>
+          <li><a href="#p-hackathon"><span data-l="pt">Simulador Make-or-Buy, equipe vencedora do Hackathon</span><span data-l="en">Make-or-Buy simulator, winning hackathon team</span></a></li>
+          <li><a href="#p-mes"><span data-l="pt">Implantação do MES Delmia Apriso</span><span data-l="en">MES Delmia Apriso rollout</span></a></li>
+          <li><a href="#p-sap"><span data-l="pt">SAP S/4HANA + BI no Google Cloud</span><span data-l="en">SAP S/4HANA + BI on Google Cloud</span></a></li>
+          <li><a href="#p-rpa"><span data-l="pt">RPA nos roteiros de produção</span><span data-l="en">RPA for production routings</span></a></li>
+          <li><a href="#p-ferramentais"><span data-l="pt">Controle de ferramentais de envase</span><span data-l="en">Filling-line tooling control</span></a></li>
+          <li><a href="#p-estoque"><span data-l="pt">Estoque de segurança de peças</span><span data-l="en">Parts safety stock</span></a></li>
+          <li><a href="#p-etl"><span data-l="pt">ETL + BI da produção</span><span data-l="en">Production ETL + BI</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span data-l="pt">Estratégia</span><span data-l="en">Strategy</span></h2>
+        <ul>
+          <li><a href="#p-rfid"><span data-l="pt">Programa RFID (R$ 30M+)</span><span data-l="en">RFID program (BRL 30M+)</span></a></li>
+          <li><a href="#p-capacidade"><span data-l="pt">Planejamento estratégico de capacidade</span><span data-l="en">Strategic capacity planning</span></a></li>
+          <li><a href="#p-votorantim"><span data-l="pt">Estoques intermediários de alumínio</span><span data-l="en">Intermediate aluminum stock</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="top-actions">
+      <a href="#contato"><span data-l="pt">Contato</span><span data-l="en">Contact</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1 class="name">Joel<br>Cisterna</h1>
+    <p class="role">
+      <span data-l="pt">Gerente de projetos de transformação digital e IA. Eu não só conduzo os projetos: desenvolvo parte das soluções em VBA, Python, SQL, BI e, hoje, sistemas com IA.</span>
+      <span data-l="en">Project manager in digital transformation and AI. I don't just run projects: I build parts of the solutions, in VBA, Python, SQL, BI and now AI systems.</span>
+    </p>
+
+    <div class="line">
+      <h2 class="line-title"><span data-l="pt">Trajetória</span><span data-l="en">Career path</span></h2>
+      <ol>
+        <li><b>Votorantim Metais - CBA</b><span>2013–2017 · S&amp;OP</span></li>
+        <li><b>Sydney</b><span data-l="pt">2017–2018 · inglês</span><span data-l="en">2017–2018 · English</span></li>
+        <li><b>Embraer</b><span data-l="pt">2018–2022 · planejamento</span><span data-l="en">2018–2022 · planning</span></li>
+        <li><b>Grupo Boticário</b><span data-l="pt">2022–2026 · projetos digitais</span><span data-l="en">2022–2026 · digital projects</span></li>
+        <li><b>SaaS</b><span data-l="pt">2026 · IA</span><span data-l="en">2026 · AI</span></li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ===================== IA ===================== -->
+  <section class="group" id="ia">
+    <header>
+      <h2><span data-l="pt">IA aplicada</span><span data-l="en">Applied AI</span></h2>
+      <p>
+        <span data-l="pt">Sistemas que eu mesmo construí, com desenvolvimento assistido por IA.</span>
+        <span data-l="en">Systems I built myself, with AI-assisted development.</span>
+      </p>
+    </header>
+
+    <article class="proj" id="p-clinicas">
+      <div class="m" aria-hidden="true">
+        <div class="big">16</div>
+        <div class="cap"><span data-l="pt">intenções de paciente que o agente reconhece no WhatsApp</span><span data-l="en">patient intents the agent recognizes on WhatsApp</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">SaaS com IA para clínicas de estética</span><span data-l="en">AI-powered SaaS for aesthetic clinics</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p class="where"><span data-l="pt">Projeto próprio · set/2026 – atual · em fase de piloto</span><span data-l="en">Own project · Sep 2026 – present · preparing pilot</span></p>
+        <p>
+          <span data-l="pt">Um ERP + CRM multi-tenant em que a IA conduz a jornada da clínica, menos o procedimento em si.</span>
+          <span data-l="en">A multi-tenant ERP + CRM where AI runs the clinic's patient journey, except the procedure itself.</span>
+        </p>
+        <ol class="journey" aria-label="Jornada do paciente">
+          <li><span data-l="pt">Conversa com o lead</span><span data-l="en">Talks to the lead</span><small data-l="pt">IA</small><small data-l="en">AI</small></li>
+          <li><span data-l="pt">Agenda na agenda real</span><span data-l="en">Books from the real calendar</span><small data-l="pt">IA</small><small data-l="en">AI</small></li>
+          <li><span data-l="pt">Confirma horas antes</span><span data-l="en">Confirms hours before</span><small data-l="pt">IA</small><small data-l="en">AI</small></li>
+          <li class="human"><span data-l="pt">Procedimento</span><span data-l="en">Procedure</span><small data-l="pt">profissional</small><small data-l="en">professional</small></li>
+          <li><span data-l="pt">Pós-procedimento</span><span data-l="en">Aftercare follow-up</span><small data-l="pt">IA</small><small data-l="en">AI</small></li>
+          <li><span data-l="pt">Move o card no CRM</span><span data-l="en">Moves the CRM card</span><small data-l="pt">IA</small><small data-l="en">AI</small></li>
+          <li><span data-l="pt">Chama de volta em 4–6 meses</span><span data-l="en">Brings patients back in 4–6 months</span><small data-l="pt">IA</small><small data-l="en">AI</small></li>
+        </ol>
+        <ul>
+          <li data-l="pt">O modelo propõe ações em JSON Schema e o backend valida cada uma: a IA nunca grava direto no banco.</li>
+          <li data-l="en">The model proposes actions in JSON Schema and the backend validates each one: the AI never writes to the database directly.</li>
+          <li data-l="pt">Travas contra preço inventado, mascaramento de dados pessoais (LGPD), teto de custo por clínica, modo supervisionado e auditoria de cada decisão.</li>
+          <li data-l="en">Guardrails against made-up prices, personal-data masking (LGPD), per-clinic cost caps, a supervised mode and an audit trail for every decision.</li>
+          <li data-l="pt">Fechamento do dia enviado ao dono no WhatsApp, importação de bases de pacientes e simulador de conversas antes de ligar a IA.</li>
+          <li data-l="en">Daily summary sent to the owner on WhatsApp, patient-base import, and a conversation simulator to test the AI before going live.</li>
+          <li data-l="pt">Isolamento entre clínicas por Row Level Security e 6 perfis de acesso; estoque com lotes e validade, custo e margem por procedimento.</li>
+          <li data-l="en">Clinic isolation through Row Level Security and 6 access roles; inventory with lots and expiry, cost and margin per procedure.</li>
+          <li data-l="pt">Construído sozinho com Claude Code, orquestrando agentes: eu especifico e reviso, os agentes implementam e testam. ~165 commits em ~2 meses.</li>
+          <li data-l="en">Built solo with Claude Code, orchestrating agents: I write the specs and review, the agents implement and test. ~165 commits in ~2 months.</li>
+        </ul>
+        <p class="stack">Next.js · React · TypeScript · Supabase (PostgreSQL, RLS, Edge Functions) · OpenAI · WhatsApp Cloud API · Docker</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-keyuser">
+      <div class="m" aria-hidden="true">
+        <div class="big">SAP<br>+ MES</div>
+        <div class="cap"><span data-l="pt">documentação usada como base de conhecimento</span><span data-l="en">documentation used as the knowledge base</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Agente "Key User Digital"</span><span data-l="en">"Digital Key User" agent</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p class="where">Grupo Boticário</p>
+        <p>
+          <span data-l="pt">Um agente de IA que responde dúvidas de SAP e MES a partir da documentação dos sistemas, acelerando o suporte e o atendimento de chamados.</span>
+          <span data-l="en">An AI agent that answers SAP and MES questions from the systems' documentation, speeding up support and ticket handling.</span>
+        </p>
+        <p class="stack">Gemini GEM · NotebookLM</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-hackathon">
+      <div class="m" aria-hidden="true">
+        <div class="big">+5M</div>
+        <div class="cap"><span data-l="pt">peças de capacidade liberadas</span><span data-l="en">pieces of capacity unlocked</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Simulador Make-or-Buy, equipe vencedora do Hackathon</span><span data-l="en">Make-or-Buy simulator, winning hackathon team</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p class="where"><span data-l="pt">Hackathon Grupo Boticário 2022 · trilha de dados</span><span data-l="en">Grupo Boticário Hackathon 2022 · data track</span></p>
+        <p>
+          <span data-l="pt">Uma das 4 equipes vencedoras entre milhares de inscritos. O simulador realocava itens de baixa performance para terceirização. Equipe de 6 pessoas sem líder formal; fiquei com o modelo e o BI. Prêmio: viagem à Salesforce em Nova York.</span>
+          <span data-l="en">One of 4 winning teams among thousands of participants. The simulator reallocated low-performing items to outsourcing. A 6-person team with no formal lead; I owned the model and the BI. Prize: a trip to Salesforce in New York.</span>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== INDÚSTRIA ===================== -->
+  <section class="group" id="industria">
+    <header>
+      <h2>Grupo Boticário</h2>
+      <p>
+        <span data-l="pt">Especialista em Inteligência Industrial e gerente de projetos, nov/2022 – set/2026. Projetos de transformação digital na indústria, com orçamentos acima de R$ 2 milhões.</span>
+        <span data-l="en">Industrial Intelligence Specialist and project manager, Nov 2022 – Sep 2026. Digital transformation projects in manufacturing, with budgets above R$ 2 million.</span>
+      </p>
+    </header>
+
+    <article class="proj" id="p-mes">
+      <div class="m" role="img" aria-label="Check-in de matérias-primas: de 30 para 5 minutos">
+        <p class="gain"><span data-l="pt">Ganho obtido: −83% no tempo</span><span data-l="en">Result: 83% less time</span></p>
+        <div class="row"><div class="track"><div class="fill" style="--v:1"></div></div><div class="val">30 min</div></div>
+        <div class="row after"><div class="track"><div class="fill" style="--v:.1667"></div></div><div class="val">5 min</div></div>
+        <div class="cap"><span data-l="pt">check-in de matérias-primas, antes e depois</span><span data-l="en">raw-material check-in, before and after</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Implantação do MES Delmia Apriso</span><span data-l="en">MES Delmia Apriso rollout</span></h3>
+        <p class="tag"><span data-l="pt">Gestão</span><span data-l="en">Managed</span></p>
+        <p class="where"><span data-l="pt">Envase, pesagem e fabricação · 2 plantas</span><span data-l="en">Filling, weighing and manufacturing · 2 plants</span></p>
+        <ul>
+          <li data-l="pt">Entrega no prazo, com rastreabilidade auditada (GRC) e otimização de CAPEX.</li>
+          <li data-l="en">Delivered on schedule, with audited traceability (GRC) and optimized CAPEX.</li>
+          <li data-l="pt">Coordenação de 16 pessoas de operação, qualidade, engenharia, tecnologia, manutenção, logística, supply e fornecedores, sem subordinação direta.</li>
+          <li data-l="en">Coordinated 16 people from operations, quality, engineering, tech, maintenance, logistics, supply and vendors, with no direct reporting line.</li>
+          <li data-l="pt">Reprovações por erro operacional caíram 80%.</li>
+          <li data-l="en">Rejections caused by operator error fell 80%.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj" id="p-rfid">
+      <div class="m" aria-hidden="true">
+        <div class="big">R$ 30M+</div>
+        <div class="cap"><span data-l="pt">de investimento previsto, com business case aprovado</span><span data-l="en">planned investment, with an approved business case</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Programa RFID nas linhas de envase</span><span data-l="en">RFID program for filling lines</span></h3>
+        <p class="tag"><span data-l="pt">Estratégia</span><span data-l="en">Strategy</span></p>
+        <p>
+          <span data-l="pt">Rastrear cada unidade produzida com uma etiqueta RFID, em todas as linhas de envase. Fui o líder técnico da Indústria, com reporte a diretores seniores e ao vice-presidente. Foi o maior projeto da minha carreira.</span>
+          <span data-l="en">Tracking every unit produced with an RFID tag, across all filling lines. I was the technical lead for Manufacturing, reporting to senior directors and the vice president. It was the largest project of my career.</span>
+        </p>
+        <ul>
+          <li data-l="pt">Mapeamento do processo, das variáveis, dos produtos e das embalagens; definição do tamanho e do posicionamento das etiquetas.</li>
+          <li data-l="en">Mapped the process, variables, products and packaging; defined tag sizes and placement.</li>
+          <li data-l="pt">Seleção do fornecedor e desenho estratégico da máquina: o que ela precisava fazer em cada linha.</li>
+          <li data-l="en">Selected the vendor and set the machine's strategic design: what it had to do on each line.</li>
+          <li data-l="pt">Liderança dos testes de leitura no fornecedor e na fábrica, e do piloto numa linha.</li>
+          <li data-l="en">Led read tests at the vendor and in the plant, and the pilot on one line.</li>
+          <li data-l="pt">Ponte entre 15 pessoas de várias áreas, para que cada uma tivesse as suas necessidades atendidas.</li>
+          <li data-l="en">Bridged 15 people across functions so every area's needs were met.</li>
+          <li data-l="pt">Business case aprovado. A implantação em escala foi suspensa pela empresa numa reestruturação.</li>
+          <li data-l="en">Business case approved. The full rollout was put on hold by the company during a restructuring.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj" id="p-sap">
+      <div class="m" role="img" aria-label="Fechamento de ordens: de 15 para 1 minuto">
+        <p class="gain"><span data-l="pt">Ganho obtido: −93% no tempo</span><span data-l="en">Result: 93% less time</span></p>
+        <div class="row"><div class="track"><div class="fill" style="--v:1"></div></div><div class="val">15 min</div></div>
+        <div class="row after"><div class="track"><div class="fill" style="--v:.0667"></div></div><div class="val">1 min</div></div>
+        <div class="cap"><span data-l="pt">tempo para fechar cada ordem, em 1.000+ ordens por mês</span><span data-l="en">time to close each order, across 1,000+ orders a month</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">SAP S/4HANA + BI no Google Cloud</span><span data-l="en">SAP S/4HANA + BI on Google Cloud</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p>
+          <span data-l="pt">Para fechar uma ordem de produção, era preciso consultar até 20 transações do SAP. Reunimos essas consultas num único BI no Google Cloud: quem fecha a ordem vê, num só lugar, o que falta resolver em cada uma. Desenvolvi o BI e escrevi todas as regras de negócio; um colega de tecnologia montou em SQL a tabela que reúne os dados que eu especifiquei.</span>
+          <span data-l="en">Closing a production order meant checking up to 20 SAP transactions. We brought them into a single BI on Google Cloud, so whoever closes the order sees in one place what is still pending on it. I built the BI and wrote all the business rules; a tech colleague built the SQL table that gathers the data I specified.</span>
+        </p>
+        <p class="stack">SAP S/4HANA · Google Cloud · BI</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-rpa">
+      <div class="m" aria-hidden="true">
+        <div class="big">+10M</div>
+        <div class="cap"><span data-l="pt">peças por ano de capacidade</span><span data-l="en">pieces a year of capacity</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">RPA nos roteiros de produção</span><span data-l="en">RPA for production routings</span></h3>
+        <p class="tag"><span data-l="pt">Gestão</span><span data-l="en">Managed</span></p>
+        <p>
+          <span data-l="pt">Automação com robôs (RPA) nos roteiros de produção, liberando capacidade nas linhas.</span>
+          <span data-l="en">Robotic process automation on production routings, freeing up line capacity.</span>
+        </p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-ferramentais">
+      <div class="m" aria-hidden="true">
+        <div class="big"><span data-l="pt">3.000+</span><span data-l="en">3,000+</span></div>
+        <div class="cap"><span data-l="pt">SKUs ativos, cada um com 50 a 200 trocas de ferramental por setup</span><span data-l="en">active SKUs, each needing 50 to 200 tooling changes per setup</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Controle de ferramentais de envase</span><span data-l="en">Filling-line tooling control</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p>
+          <span data-l="pt">Cada frasco exige bicos, torqueadoras e outros dispositivos próprios na máquina de envase. Dezenas de milhares de ferramentais eram controlados em planilha.</span>
+          <span data-l="en">Every bottle needs its own nozzles, cappers and other devices on the filling machine. Tens of thousands of tools were tracked in spreadsheets.</span>
+        </p>
+        <ul>
+          <li data-l="pt">App em Google Apps Script no lugar da planilha: acesso para todos, indicadores, travas e controle de acesso.</li>
+          <li data-l="en">A Google Apps Script app replaced the spreadsheet: shared access, KPIs, validation locks and access control.</li>
+          <li data-l="pt">Cruzamento com o volume produzido para fazer manutenção preventiva pelo uso de cada ferramental, antes da quebra.</li>
+          <li data-l="en">Cross-referenced with production volumes to schedule preventive maintenance by each tool's usage, before it breaks.</li>
+        </ul>
+        <p class="stack">Google Apps Script · Google Sheets</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="group">
+    <header>
+      <h2>Embraer</h2>
+      <p>
+        <span data-l="pt">Engenheiro de planejamento de produção, nov/2018 – out/2022.</span>
+        <span data-l="en">Production planning engineer, Nov 2018 – Oct 2022.</span>
+      </p>
+    </header>
+
+    <article class="proj" id="p-estoque">
+      <div class="m" aria-hidden="true">
+        <div class="big"><span data-l="pt">semanal</span><span data-l="en">weekly</span></div>
+        <div class="cap"><span data-l="pt">recálculo do estoque de segurança de todas as peças do site</span><span data-l="en">safety-stock recalculation for every part on site</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Estoque de segurança de peças</span><span data-l="en">Parts safety stock</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p class="where">Embraer Botucatu</p>
+        <p>
+          <span data-l="pt">Cada avião leva dezenas de milhares de peças, montadas em etapas. Uma peça em falta atrasava a etapa inteira.</span>
+          <span data-l="en">Each aircraft takes tens of thousands of parts, assembled in stages. One missing part delayed the whole stage.</span>
+        </p>
+        <ul>
+          <li data-l="pt">Desenvolvemos do zero uma ferramenta em VBA que aplica a fórmula clássica de estoque de segurança da literatura, combinando a variação da demanda e do prazo de reposição de cada peça.</li>
+          <li data-l="en">We built a VBA tool from scratch that applies the classic safety-stock formula from the literature, combining each part's demand and replenishment lead-time variability.</li>
+          <li data-l="pt">Menos estoque nas peças que pouco faltavam e mais nas que mais faltavam: melhor fluxo de montagem e melhor indicador de falta de peças.</li>
+          <li data-l="en">Less stock for parts that rarely ran short, more for the ones that did: smoother assembly flow and a better stockout rate.</li>
+        </ul>
+        <p class="stack">Excel VBA</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-etl">
+      <div class="m" aria-hidden="true">
+        <div class="big"><span data-l="pt">diário</span><span data-l="en">daily</span></div>
+        <div class="cap"><span data-l="pt">indicadores de produção atualizados toda madrugada, para todas as áreas</span><span data-l="en">production KPIs refreshed every night, for every team</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">ETL + BI da produção</span><span data-l="en">Production ETL + BI</span></h3>
+        <p class="tag build"><span data-l="pt">Gestão + desenvolvimento</span><span data-l="en">Managed + built</span></p>
+        <p>
+          <span data-l="pt">Os indicadores eram montados à mão: dezenas de pessoas extraíam transações do SAP para planilhas, faziam gráficos e mandavam por e-mail.</span>
+          <span data-l="en">KPIs used to be built by hand: dozens of people pulled SAP transactions into spreadsheets, made charts and emailed them.</span>
+        </p>
+        <ul>
+          <li data-l="pt">Extrator em Python que puxava as tabelas do SAP toda madrugada para um MySQL, já tratando outliers e dados incorretos.</li>
+          <li data-l="en">A Python extractor loaded SAP tables into MySQL every night, already cleaning outliers and bad records.</li>
+          <li data-l="pt">Power BI na frente, com indicadores e simuladores disponíveis para todas as áreas, todos os dias.</li>
+          <li data-l="en">Power BI on top, with KPIs and simulators available to every team, every day.</li>
+        </ul>
+        <p class="stack">Python · SQL · MySQL · Power BI · SAP</p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-capacidade">
+      <div class="m" aria-hidden="true">
+        <div class="big">600+</div>
+        <div class="cap"><span data-l="pt">contratações apoiadas pelo plano de capacidade</span><span data-l="en">hires supported by the capacity plan</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Planejamento estratégico de capacidade</span><span data-l="en">Strategic capacity planning</span></h3>
+        <p class="tag"><span data-l="pt">Estratégia</span><span data-l="en">Strategy</span></p>
+        <p>
+          <span data-l="pt">Dimensionamento de máquinas, equipamentos e mão de obra, e cenários para a diretoria sobre CAPEX, Make-or-Buy e transferência de produção. S&amp;OP com Power BI, Python e SQL.</span>
+          <span data-l="en">Sizing machines, equipment and labor, plus scenarios for the C-level on CAPEX, make-or-buy and production offloading. S&amp;OP with Power BI, Python and SQL.</span>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section class="group">
+    <header>
+      <h2>Votorantim Metais - CBA</h2>
+      <p>
+        <span data-l="pt">Analista de projetos, S&amp;OP e customer service, mai/2013 – jul/2017.</span>
+        <span data-l="en">Projects, S&amp;OP and customer service analyst, May 2013 – Jul 2017.</span>
+      </p>
+    </header>
+
+    <article class="proj" id="p-votorantim">
+      <div class="m" role="img" aria-label="Nível de serviço: de 60% para 80%">
+        <p class="gain"><span data-l="pt">Ganho obtido: +20 pontos</span><span data-l="en">Result: +20 points</span></p>
+        <div class="row"><div class="track"><div class="fill" style="--v:.6"></div></div><div class="val">60%</div></div>
+        <div class="row after"><div class="track"><div class="fill" style="--v:.8"></div></div><div class="val">80%</div></div>
+        <div class="cap"><span data-l="pt">nível de serviço ao cliente, antes e depois</span><span data-l="en">customer service level, before and after</span></div>
+      </div>
+      <div>
+        <h3><span data-l="pt">Estoques intermediários de alumínio</span><span data-l="en">Intermediate aluminum stock</span></h3>
+        <p class="tag"><span data-l="pt">Gestão</span><span data-l="en">Managed</span></p>
+        <p>
+          <span data-l="pt">Todo material era produzido já na liga, espessura e largura finais. Quando o cliente mudava o pedido, o estoque ficava parado e a troca demorava.</span>
+          <span data-l="en">Every coil was made to its final alloy, thickness and width. When a customer changed an order, stock sat idle and the change took a long time.</span>
+        </p>
+        <ul>
+          <li data-l="pt">Estoques intermediários antes do corte, da laminação e da fabricação da liga.</li>
+          <li data-l="en">Intermediate stock points before slitting, rolling and alloy production.</li>
+          <li data-l="pt">Mudança de largura em 7 dias, de espessura em 14 e de liga em 21, sem estoque parado.</li>
+          <li data-l="en">Width changes in 7 days, thickness in 14 and alloy in 21, with no idle stock.</li>
+        </ul>
+        <p class="stack">Lean · S&amp;OP</p>
+      </div>
+    </article>
+  </section>
+
+  <footer id="contato">
+    <h2><span data-l="pt">Contato</span><span data-l="en">Contact</span></h2>
+    <div>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/joel-cisterna/">LinkedIn</a></li>
+        <li><a href="https://github.com/JoelCisterna">GitHub</a></li>
+        <li><a href="mailto:joelrodrigo.88@gmail.com">joelrodrigo.88@gmail.com</a></li>
+      </ul>
+      <p class="note">
+        <span data-l="pt">Curitiba, Brasil · trabalho remoto · português, inglês avançado. Engenharia de Produção (UFSCar), MBA (USP).</span>
+        <span data-l="en">Curitiba, Brazil · remote · Portuguese, advanced English. Production Engineering (UFSCar), MBA (USP).</span>
+      </p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('lang');
+    function set(l){
+      root.className=l; root.lang=(l==='pt'?'pt-BR':'en');
+      btn.textContent=(l==='pt'?'English':'Português');
+      btn.setAttribute('aria-label', l==='pt'?'Switch to English':'Mudar para português');
+      try{localStorage.setItem('lang',l)}catch(e){}
+    }
+    var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+    var q=new URLSearchParams(location.search).get('lang');
+    set(q==='en'||q==='pt'?q:(saved||((navigator.language||'pt').toLowerCase().indexOf('pt')===0?'pt':'en')));
+    btn.addEventListener('click',function(){set(root.className==='pt'?'en':'pt')});
+  })();
+</script>
+</body>
+</html>
